@@ -4,7 +4,9 @@ The page is code; whatever difference code cannot express (grain, compression no
 anti-aliasing) goes into two images blended over it:
   neg: subtracted, via invert -> plus-lighter -> invert (CSS has no subtract mode)
   pos: added, via plus-lighter
-The page must contain the block printed by --snippet, as the last children of <body>.
+The page must wrap the picture in <div id="stage"> (position: relative; the image's
+size; isolation: isolate) and put the block printed by --snippet last inside it.
+Without the stage, the layer stretches to the browser window and blends with it.
 
 Usage: python fix.py <original> <page.html> --size 720x1600 [--rounds 6]
 Writes fix/neg.png and fix/pos.png next to the page, renders, and repeats on the

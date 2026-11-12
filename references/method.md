@@ -9,6 +9,12 @@ back into C − neg. Then `plus-lighter` adds the positive residual. 8-bit blend
 exact here; `fix.py` still feeds any leftover back in for a second round, and in
 practice round 2 is always 0.
 
+Its blends must stay inside the picture: the layer sits in a `#stage` element with the
+image's size, `position: relative` and `isolation: isolate`. Without it, `inset: 0`
+resolves against the browser window, the images stretch to the window, and the
+blends reach whatever else is on screen. This shipped once, unseen, because every
+test render used a window exactly the image's size.
+
 Because it reaches 0 over anything, the correction layer proves nothing about the
 code. Report the code-only score first.
 

@@ -52,8 +52,12 @@ Project folder: `Desktop\Image clones\<name>\` with `source/original.<ext>`, `bu
    is quantised (0.3–0.7 px do nothing, 0.8–1.2 px are the same) and only suits photos.
 7. **Loop.** Render with `--hide "#fix"`, run `diff.py --heat`, fix the worst cells,
    then check the error share per region before choosing the next fix.
-8. **Close it.** Paste `fix.py --snippet` as the last children of `<body>`, run
-   `fix.py`, then verify with an independent `render.mjs` + `diff.py`: `max 0`.
+8. **Close it.** Wrap the picture in `<div id="stage">` (relative, the image's size,
+   `isolation: isolate`) and paste `fix.py --snippet` last inside it. Run `fix.py`, then
+   verify with independent renders at the image's size **and** in wide windows
+   (`render.mjs --window 1912x1000`, `2560x1440`): `max 0` in every one. A window the
+   exact size of the image hides layout bugs: the first delivery here stretched the
+   correction layer across the user's whole browser.
 
 ## Scripts
 
