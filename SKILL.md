@@ -20,8 +20,9 @@ Never call a page done from a look. Every claim comes from `diff.py`.
 ## Setup
 
 ```bash
-cd ~/.claude/skills/clone-image && npm install          # Playwright, pinned to the cached Chromium
-pip install vtracer scipy                               # opencv-python, numpy, pillow already needed
+cd ~/.claude/skills/clone-image && npm install          # Playwright, pinned
+npx playwright install chromium                         # skip if this Playwright's Chromium is cached
+pip install opencv-python numpy scipy vtracer
 ```
 
 Project folder: `Desktop\Image clones\<name>\` with `source/original.<ext>`, `build/`
